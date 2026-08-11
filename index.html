@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하루의 색 — 탭 몇 번으로, 오늘의 감정을 남기는 곳</title>
+<meta name="description" content="감정 휠로 10초 만에 오늘의 감정을 기록하고, 패턴을 대시보드로 확인하는 감정일기 도구. 모든 기록은 브라우저에만 저장됩니다.">
+<link rel="canonical" href="https://PLACEHOLDER-DOMAIN.vercel.app/index.html">
+<meta name="naver-site-verification" content="PLACEHOLDER-NAVER-SITE-VERIFICATION">
+<meta property="og:title" content="하루의 색 — 탭 몇 번으로, 오늘의 감정을 남기는 곳">
+<meta property="og:description" content="감정 휠로 10초 만에 오늘의 감정을 기록하고, 패턴을 대시보드로 확인하는 감정일기 도구. 모든 기록은 브라우저에만 저장됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://PLACEHOLDER-DOMAIN.vercel.app/index.html">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Pretendard&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2557338953436433" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">하루의 색</a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="메뉴 열기">메뉴</button>
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html" style="color:var(--ink);font-weight:600;">기록하기</a>
+      <a href="dashboard.html">감정 대시보드</a>
+      <a href="dictionary.html">감정 어휘 사전</a>
+      <a href="articles/index.html">읽을거리</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-eyebrow">오늘의 감정을 10초 안에 기록하기</div>
+  <h1>오늘 하루, 어떤 감정이<br>가장 크게 지나갔나요?</h1>
+  <p class="lead">글을 길게 쓸 필요는 없어요. 아래 감정 휠에서 하나만 골라도 기록이 완성됩니다.
+  더 남기고 싶은 날엔 세 줄짜리 질문에 답해보세요.</p>
+</section>
+
+<section class="wheel-section" id="wheel">
+  <div class="wheel-holder"><svg viewBox="0 0 260 260" role="img" aria-label="감정 휠: 여섯 가지 감정 중 하나를 선택하세요">
+    <path class="wedge" data-e="joy" data-target="record" d="M130.0,84.0 L130.0,10.0 A120,120 0 0,1 233.9,70.0 L169.8,107.0 A46,46 0 0,0 130.0,84.0 Z" fill="#D2A84E"/><text class="wedge-label" x="171.5" y="58.1" text-anchor="middle" dominant-baseline="middle">기쁨</text>
+    <path class="wedge" data-e="anger" data-target="record" d="M169.8,107.0 L233.9,70.0 A120,120 0 0,1 233.9,190.0 L169.8,153.0 A46,46 0 0,0 169.8,107.0 Z" fill="#C15A3A"/><text class="wedge-label" x="213.0" y="130.0" text-anchor="middle" dominant-baseline="middle">분노</text>
+    <path class="wedge" data-e="sadness" data-target="record" d="M169.8,153.0 L233.9,190.0 A120,120 0 0,1 130.0,250.0 L130.0,176.0 A46,46 0 0,0 169.8,153.0 Z" fill="#5C7AA6"/><text class="wedge-label" x="171.5" y="201.9" text-anchor="middle" dominant-baseline="middle">슬픔</text>
+    <path class="wedge" data-e="anxiety" data-target="record" d="M130.0,176.0 L130.0,250.0 A120,120 0 0,1 26.1,190.0 L90.2,153.0 A46,46 0 0,0 130.0,176.0 Z" fill="#9A7BA8"/><text class="wedge-label" x="88.5" y="201.9" text-anchor="middle" dominant-baseline="middle">불안</text>
+    <path class="wedge" data-e="disgust" data-target="record" d="M90.2,153.0 L26.1,190.0 A120,120 0 0,1 26.1,70.0 L90.2,107.0 A46,46 0 0,0 90.2,153.0 Z" fill="#7C8A55"/><text class="wedge-label" x="47.0" y="130.0" text-anchor="middle" dominant-baseline="middle">혐오</text>
+    <path class="wedge" data-e="surprise" data-target="record" d="M90.2,107.0 L26.1,70.0 A120,120 0 0,1 130.0,10.0 L130.0,84.0 A46,46 0 0,0 90.2,107.0 Z" fill="#4FA69B"/><text class="wedge-label" x="88.5" y="58.1" text-anchor="middle" dominant-baseline="middle">놀람</text>
+    <circle class="wheel-center" cx="130" cy="130" r="44"/>
+    <text id="wheel-center-text-svg" class="wheel-center-label" x="130" y="135" text-anchor="middle">선택</text>
+  </svg></div>
+  <div class="wheel-note">
+    <strong>감정 휠 사용법</strong> — 오늘 가장 크게 느낀 감정 조각을 누르면 아래 기록 폼으로 이동하고
+    해당 감정이 자동으로 선택돼요. 어떤 감정인지 애매하다면 <a href="dictionary.html">감정 어휘 사전</a>에서
+    비슷한 감정들의 차이를 먼저 살펴보세요.
+  </div>
+</section>
+
+<div class="ad-slot">
+  <ins class="adsbygoogle"
+       style="display:block;width:100%"
+       data-ad-client="ca-pub-2557338953436433"
+       data-ad-slot="0000000000"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<section class="block" id="record">
+  <h2>오늘의 기록</h2>
+  <p class="sub">감정을 고르고, 원한다면 아래 세 가지 질문에만 답해보세요. 텍스트는 선택 사항입니다.</p>
+  <form id="entry-form" class="card">
+    <label class="field-label">1. 오늘의 감정</label>
+    <div class="chip-row">
+      <button type="button" class="chip" data-e="joy">기쁨</button>
+      <button type="button" class="chip" data-e="anger">분노</button>
+      <button type="button" class="chip" data-e="sadness">슬픔</button>
+      <button type="button" class="chip" data-e="anxiety">불안</button>
+      <button type="button" class="chip" data-e="disgust">혐오</button>
+      <button type="button" class="chip" data-e="surprise">놀람</button>
+    </div>
+
+    <label class="field-label">2. 감정 강도</label>
+    <div class="slider-row">
+      <input type="range" id="intensity" min="1" max="10" value="5">
+      <span class="slider-value" id="intensity-value">5</span>
+    </div>
+
+    <label class="field-label">3. 어떤 상황이었나요? (선택)</label>
+    <div class="chip-row" id="trigger-row"></div>
+
+    <label class="field-label">4. 무슨 일이 있었나요? (사실, 선택)</label>
+    <textarea id="f-fact" rows="2" placeholder="예: 회의에서 내 의견이 받아들여지지 않았다"></textarea>
+
+    <label class="field-label">5. 그때 어떤 감정을 느꼈나요? (선택)</label>
+    <textarea id="f-feeling" rows="2" placeholder="예: 무시당한 것 같아 속상하고 화가 났다"></textarea>
+
+    <label class="field-label">6. 지금 다시 보면 어떻게 보이나요? (선택)</label>
+    <textarea id="f-reframe" rows="2" placeholder="예: 그 순간에도 내 생각을 끝까지 말한 건 잘한 일이었다"></textarea>
+
+    <div class="btn-row">
+      <button type="submit" class="btn">오늘 기록 저장</button>
+      <button type="button" class="btn ghost" id="clear-today">오늘 기록 지우기</button>
+    </div>
+    <div class="quick-mode">감정과 강도만 선택해도 저장돼요 — 텍스트 없이도 10초면 충분합니다.</div>
+  </form>
+</section>
+
+<section class="block">
+  <h2>최근 기록</h2>
+  <p class="sub">이 기기에 저장된 최근 20개의 기록이에요.</p>
+  <div id="entry-list"></div>
+  <div class="btn-row">
+    <a href="dashboard.html" class="btn ghost small">감정 대시보드에서 패턴 보기 →</a>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <ins class="adsbygoogle"
+       style="display:block;width:100%"
+       data-ad-client="ca-pub-2557338953436433"
+       data-ad-slot="0000000000"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+    </div>
+    <div>모든 감정 기록은 이 기기의 브라우저(localStorage)에만 저장되며, 서버로 전송되지 않습니다.</div>
+    <div style="margin-top:6px;">&copy; 2026 하루의 색. All rights reserved.</div>
+  </div>
+</footer>
+<div id="cookie-consent">
+  이 사이트는 광고 제공 및 이용 통계를 위해 쿠키를 사용할 수 있습니다. 자세한 내용은
+  <a href="privacy.html">개인정보처리방침</a>에서 확인하세요.
+  <div class="cc-row">
+    <button class="btn small" id="cookie-accept">동의</button>
+    <button class="btn small ghost" id="cookie-decline">거부</button>
+  </div>
+</div>
+<script src="scripts/cookie.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

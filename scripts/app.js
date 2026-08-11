@@ -1,0 +1,176 @@
+/* 하루의 색 — 메인 기록 도구
+   전부 localStorage에만 저장됩니다. 서버로 전송되지 않습니다. */
+
+const EMO = {
+  joy:      { label: "기쁨",  color: "#D2A84E" },
+  anger:    { label: "분노",  color: "#C15A3A" },
+  sadness:  { label: "슬픔",  color: "#5C7AA6" },
+  anxiety:  { label: "불안",  color: "#9A7BA8" },
+  disgust:  { label: "혐오",  color: "#7C8A55" },
+  surprise: { label: "놀람",  color: "#4FA69B" },
+};
+
+const TRIGGERS = ["직장/업무", "관계", "돈", "건강", "가족", "미래에 대한 불확실함", "SNS/비교", "수면 부족"];
+
+const STORAGE_KEY = "diary23_entries";
+
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveEntries(entries) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    return true;
+  } catch (e) {
+    console.error("저장 실패:", e);
+    return false;
+  }
+}
+
+function todayKey(d = new Date()) {
+  return d.toISOString().slice(0, 10);
+}
+
+function fmtDate(key) {
+  const d = new Date(key + "T00:00:00");
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  return `${d.getMonth() + 1}.${d.getDate()} (${days[d.getDay()]})`;
+}
+
+/* ---------------- 기록 폼 (index.html) ---------------- */
+function initRecordForm() {
+  const form = document.getElementById("entry-form");
+  if (!form) return;
+
+  let selectedEmotion = null;
+  let selectedTriggers = new Set();
+
+  const chips = document.querySelectorAll(".chip[data-e]");
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      selectedEmotion = chip.dataset.e;
+      document.getElementById("wheel-center-text").textContent = EMO[selectedEmotion].label;
+    });
+  });
+
+  const triggerRow = document.getElementById("trigger-row");
+  if (triggerRow) {
+    TRIGGERS.forEach((t) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = t;
+      b.addEventListener("click", () => {
+        b.classList.toggle("active");
+        if (selectedTriggers.has(t)) selectedTriggers.delete(t);
+        else selectedTriggers.add(t);
+      });
+      triggerRow.appendChild(b);
+    });
+  }
+
+  const intensity = document.getElementById("intensity");
+  const intensityVal = document.getElementById("intensity-value");
+  if (intensity) {
+    intensity.addEventListener("input", () => {
+      intensityVal.textContent = intensity.value;
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!selectedEmotion) {
+      alert("먼저 감정 휠에서 오늘의 감정을 하나 선택해주세요.");
+      return;
+    }
+    const entries = loadEntries();
+    const entry = {
+      id: Date.now().toString(36),
+      date: todayKey(),
+      emotion: selectedEmotion,
+      intensity: intensity ? Number(intensity.value) : 5,
+      triggers: Array.from(selectedTriggers),
+      fact: document.getElementById("f-fact")?.value.trim() || "",
+      feeling: document.getElementById("f-feeling")?.value.trim() || "",
+      reframe: document.getElementById("f-reframe")?.value.trim() || "",
+    };
+    entries.unshift(entry);
+    saveEntries(entries);
+    form.reset();
+    chips.forEach((c) => c.classList.remove("active"));
+    document.querySelectorAll("#trigger-row .chip").forEach((c) => c.classList.remove("active"));
+    if (intensityVal) intensityVal.textContent = "5";
+    document.getElementById("wheel-center-text").textContent = "선택";
+    selectedEmotion = null;
+    selectedTriggers = new Set();
+    renderEntries();
+  });
+
+  renderEntries();
+}
+
+function renderEntries() {
+  const list = document.getElementById("entry-list");
+  if (!list) return;
+  const entries = loadEntries();
+  if (entries.length === 0) {
+    list.innerHTML = '<div class="entry-empty">아직 기록이 없어요. 위 감정 휠에서 오늘의 감정을 골라 첫 기록을 남겨보세요.</div>';
+    return;
+  }
+  list.innerHTML = entries
+    .slice(0, 20)
+    .map((e) => {
+      const emo = EMO[e.emotion] || { label: e.emotion, color: "#888" };
+      const triggerText = e.triggers && e.triggers.length ? ` · ${e.triggers.join(", ")}` : "";
+      const bodyParts = [e.fact, e.feeling, e.reframe].filter(Boolean).join("\n");
+      return `<div class="entry e-${e.emotion}">
+        <div class="entry-meta"><span>${fmtDate(e.date)}</span><span>${emo.label} · 강도 ${e.intensity}${triggerText}</span></div>
+        ${bodyParts ? `<div class="entry-text">${escapeHtml(bodyParts)}</div>` : ""}
+      </div>`;
+    })
+    .join("");
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ---------------- 감정 휠 클릭 시 폼으로 스크롤 ---------------- */
+function initWheelScroll() {
+  document.querySelectorAll(".wedge").forEach((w) => {
+    w.addEventListener("click", () => {
+      const target = document.getElementById(w.dataset.target || "record");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const chip = document.querySelector(`.chip[data-e="${w.dataset.e}"]`);
+      if (chip) chip.click();
+    });
+  });
+}
+
+/* ---------------- 오늘 기록 지우기 ---------------- */
+function initClearToday() {
+  const btn = document.getElementById("clear-today");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    if (!confirm("오늘 작성한 모든 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.")) return;
+    const entries = loadEntries().filter((e) => e.date !== todayKey());
+    saveEntries(entries);
+    renderEntries();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initRecordForm();
+  initWheelScroll();
+  initClearToday();
+});
