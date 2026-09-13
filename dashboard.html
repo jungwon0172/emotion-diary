@@ -3,14 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>감정 대시보드 — 하루의 색</title>
-<meta name="description" content="지금까지 기록한 감정 데이터를 캘린더 히트맵, 트리거 통계, 주간 요약으로 보여주는 감정 대시보드.">
+<title>감정 캘린더 — 하루의 색</title>
+<meta name="description" content="지난 달력을 오가며 감정을 색으로 확인하고, 지난 날짜의 기록을 보거나 수정하는 감정 캘린더.">
 <link rel="canonical" href="https://PLACEHOLDER-DOMAIN.vercel.app/dashboard.html">
 <meta name="naver-site-verification" content="cc082865a3584edff331e51faef3aa2ad31ba038">
-<meta property="og:title" content="감정 대시보드 — 하루의 색">
-<meta property="og:description" content="지금까지 기록한 감정 데이터를 캘린더 히트맵, 트리거 통계, 주간 요약으로 보여주는 감정 대시보드.">
+<meta property="og:title" content="감정 캘린더 — 하루의 색">
+<meta property="og:description" content="지난 달력을 오가며 감정을 색으로 확인하고, 지난 날짜의 기록을 보거나 수정하는 감정 캘린더.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://PLACEHOLDER-DOMAIN.vercel.app/dashboard.html">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#211D24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="하루의 색">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<script>
+  (function(){try{var t=localStorage.getItem('diary23_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <link rel="stylesheet" href="styles/main.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Pretendard&display=swap" rel="stylesheet">
@@ -20,10 +35,13 @@
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand">하루의 색</a>
-    <button id="nav-toggle" class="nav-toggle" aria-label="메뉴 열기">메뉴</button>
+    <div class="header-right">
+      <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">☀️ 라이트</button>
+      <button id="nav-toggle" class="nav-toggle" aria-label="메뉴 열기">메뉴</button>
+    </div>
     <nav class="main-nav" id="main-nav">
       <a href="index.html">기록하기</a>
-      <a href="dashboard.html" style="color:var(--ink);font-weight:600;">감정 대시보드</a>
+      <a href="dashboard.html" style="color:var(--ink);font-weight:600;">감정 캘린더</a>
       <a href="dictionary.html">감정 어휘 사전</a>
       <a href="articles/index.html">읽을거리</a>
       <a href="about.html">소개</a>
@@ -33,18 +51,29 @@
 <main class="wrap">
 
 <section class="hero">
-  <div class="hero-eyebrow">패턴으로 보는 나의 감정</div>
-  <h1>감정 대시보드</h1>
-  <p class="lead">그동안 기록한 감정 데이터를 캘린더와 통계로 다시 보여드려요. 데이터는 이 기기에만 저장되어 있어서,
-  다른 기기에서는 보이지 않아요.</p>
+  <div class="hero-eyebrow">지나온 감정을 다시 보는 곳</div>
+  <h1>감정 캘린더</h1>
+  <p class="lead">화살표로 지난 달을 오가며 그동안의 감정을 색으로 확인하세요. 지난 날짜를 누르면
+  그날의 기록을 보거나 고칠 수 있고, 아직 오지 않은 날은 잠겨 있어요.</p>
 </section>
 
 <section class="block">
-  <h2 id="heatmap-title">이번 달</h2>
-  <p class="sub">하루의 가장 지배적인 감정을 색으로 표시했어요.</p>
   <div class="card">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" id="cal-prev" aria-label="이전 달">‹</button>
+      <span class="cal-nav-title" id="cal-nav-title"></span>
+      <button class="cal-nav-btn" id="cal-next" aria-label="다음 달">›</button>
+    </div>
     <div class="heatmap-grid" id="heatmap-grid"></div>
     <div class="heatmap-legend"><span><span class="legend-dot" style="background:#D2A84E"></span>기쁨</span><span><span class="legend-dot" style="background:#C15A3A"></span>분노</span><span><span class="legend-dot" style="background:#5C7AA6"></span>슬픔</span><span><span class="legend-dot" style="background:#9A7BA8"></span>불안</span><span><span class="legend-dot" style="background:#7C8A55"></span>혐오</span><span><span class="legend-dot" style="background:#4FA69B"></span>놀람</span></div>
+
+    <div id="day-panel">
+      <div class="day-panel-head">
+        <span class="day-panel-date" id="day-panel-date"></span>
+        <button class="day-panel-close" id="day-panel-close">닫기 ✕</button>
+      </div>
+      <div id="day-panel-body"></div>
+    </div>
   </div>
 </section>
 
@@ -52,16 +81,6 @@
   <h2>이번 주 요약</h2>
   <div id="weekly-summary"></div>
 </section>
-
-<div class="ad-slot">
-  <ins class="adsbygoogle"
-       style="display:block;width:100%"
-       data-ad-client="ca-pub-2557338953436433"
-       data-ad-slot="0000000000"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
 
 <section class="block">
   <h2>전체 통계</h2>
@@ -83,7 +102,6 @@
        data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
-
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -105,7 +123,15 @@
     <button class="btn small ghost" id="cookie-decline">거부</button>
   </div>
 </div>
+<script src="scripts/theme.js"></script>
 <script src="scripts/cookie.js"></script>
 <script src="scripts/dashboard.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
