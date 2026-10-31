@@ -45,6 +45,17 @@ function fmtDate(key) {
   return `${d.getMonth() + 1}.${d.getDate()} (${days[d.getDay()]})`;
 }
 
+function applyAccent(el, key) {
+  if (!el) return;
+  if (key && EMO[key]) {
+    el.style.setProperty("--accent", EMO[key].color);
+    el.style.setProperty("--accent-ink", "#211D24");
+  } else {
+    el.style.removeProperty("--accent");
+    el.style.removeProperty("--accent-ink");
+  }
+}
+
 function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str;
@@ -66,7 +77,12 @@ function initRecordForm() {
     selectedEmotion = key;
     chips.forEach((c) => c.classList.toggle("active", c.dataset.e === key));
     const centerText = document.getElementById("wheel-center-text-svg");
-    if (centerText) centerText.textContent = EMO[key].label;
+    if (centerText) {
+      centerText.textContent = EMO[key].label;
+      centerText.style.fill = EMO[key].color;
+    }
+    // 선택한 감정의 색으로 강조색(버튼, 슬라이더, 상황 태그)을 바꿈
+    applyAccent(document.getElementById("record"), key);
   }
 
   chips.forEach((chip) => chip.addEventListener("click", () => selectEmotion(chip.dataset.e)));

@@ -11,6 +11,11 @@
 <meta property="og:description" content="지난 달력을 오가며 감정을 색으로 확인하고, 지난 날짜의 기록을 보거나 수정하는 감정 캘린더.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://PLACEHOLDER-DOMAIN.vercel.app/dashboard.html">
+<meta property="og:site_name" content="하루의 색">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="alternate" type="text/plain" href="https://PLACEHOLDER-DOMAIN.vercel.app/llms.txt" title="llms.txt">
+
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -33,20 +38,23 @@
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap top-row">
     <a href="index.html" class="brand">하루의 색</a>
-    <div class="header-right">
-      <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">☀️ 라이트</button>
-      <button id="nav-toggle" class="nav-toggle" aria-label="메뉴 열기">메뉴</button>
+    <div class="top-links">
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
     </div>
-    <nav class="main-nav" id="main-nav">
+  </div>
+  <nav class="menu-bar" aria-label="주요 메뉴">
+    <div class="wrap menu-scroll">
+      <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">☀️ 라이트</button>
       <a href="index.html">기록하기</a>
-      <a href="dashboard.html" style="color:var(--ink);font-weight:600;">감정 캘린더</a>
+      <a href="dashboard.html" class="current" aria-current="page">감정 캘린더</a>
       <a href="dictionary.html">감정 어휘 사전</a>
       <a href="articles/index.html">읽을거리</a>
-      <a href="about.html">소개</a>
-    </nav>
-  </div>
+      <a href="install.html">앱 설치</a>
+    </div>
+  </nav>
 </header>
 <main class="wrap">
 

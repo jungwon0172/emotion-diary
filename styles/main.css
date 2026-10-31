@@ -23,6 +23,10 @@
   --e-disgust: #7C8A55;  /* 혐오 — olive */
   --e-surprise: #4FA69B; /* 놀람 — teal */
 
+  /* 선택한 감정에 따라 바뀌는 강조색 (기본은 중립) */
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+
   --radius: 14px;
   --radius-sm: 8px;
   --shadow: 0 8px 24px rgba(0,0,0,0.35);
@@ -67,22 +71,22 @@ img, svg { max-width: 100%; }
   padding: 0 24px;
 }
 
-/* ---------- header ---------- */
+/* ---------- header (2단: 상단 = 브랜드 + 소개/문의, 하단 = 메뉴바) ---------- */
 .site-header {
   border-bottom: 1px solid var(--card-line);
-  background: rgba(33,29,36,0.92);
+  background: rgba(33,29,36,0.94);
   backdrop-filter: blur(6px);
   position: sticky;
   top: 0;
   z-index: 40;
 }
-:root[data-theme="light"] .site-header { background: rgba(245,241,233,0.92); }
-.site-header .wrap {
+:root[data-theme="light"] .site-header { background: rgba(245,241,233,0.94); }
+.top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 12px;
+  padding-bottom: 8px;
   gap: 12px;
 }
 .brand {
@@ -94,54 +98,49 @@ img, svg { max-width: 100%; }
   color: var(--ink);
   white-space: nowrap;
 }
-.header-right { display: flex; align-items: center; gap: 10px; }
-nav.main-nav {
-  display: flex;
-  gap: 22px;
-  font-size: 0.92rem;
-  color: var(--ink-dim);
-}
-nav.main-nav a { text-decoration: none; }
-nav.main-nav a:hover { color: var(--ink); }
-.nav-toggle { display: none; }
+.top-links { display: flex; gap: 16px; font-size: 0.88rem; color: var(--ink-dim); }
+.top-links a { text-decoration: none; }
+.top-links a:hover, .top-links a.current { color: var(--ink); }
 
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--card-line);
-  color: var(--ink);
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  font-family: var(--font-mono);
-  cursor: pointer;
-  display: inline-flex;
+.menu-bar { border-top: 1px solid var(--card-line); }
+.menu-scroll {
+  display: flex;
   align-items: center;
   gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.menu-scroll::-webkit-scrollbar { display: none; }
+.menu-scroll a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid transparent;
   white-space: nowrap;
 }
-.theme-toggle:hover { border-color: var(--ink-dim); }
+.menu-scroll a:hover { color: var(--ink); border-color: var(--card-line); }
+.menu-scroll a.current { background: var(--ink); color: var(--bg); font-weight: 600; }
 
-@media (max-width: 640px) {
-  nav.main-nav {
-    position: fixed;
-    inset: 56px 0 auto 0;
-    background: var(--bg-soft);
-    flex-direction: column;
-    padding: 18px 24px;
-    border-bottom: 1px solid var(--card-line);
-    display: none;
-  }
-  nav.main-nav.open { display: flex; }
-  .nav-toggle {
-    display: inline-flex;
-    background: none;
-    border: 1px solid var(--card-line);
-    color: var(--ink);
-    border-radius: var(--radius-sm);
-    padding: 6px 10px;
-    font-size: 0.85rem;
-  }
+.theme-toggle {
+  flex: 0 0 auto;
+  background: none;
+  border: 1px solid var(--card-line);
+  color: var(--ink-dim);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  margin-right: 6px;
 }
+.theme-toggle:hover { border-color: var(--ink-dim); color: var(--ink); }
 
 /* ---------- hero ---------- */
 .hero { padding: 56px 0 24px; }
@@ -185,7 +184,7 @@ nav.main-nav a:hover { color: var(--ink); }
 .wheel-note strong { color: var(--ink); }
 .wedge { cursor: pointer; transition: opacity .15s ease, transform .15s ease; transform-origin: 130px 130px; }
 .wedge:hover { opacity: 0.85; transform: scale(1.03); }
-.wedge-label { font-family: var(--font-mono); font-size: 10px; fill: var(--bg); pointer-events: none; }
+.wedge-label { font-family: var(--font-mono); font-size: 10px; fill: #211D24; pointer-events: none; }
 .wheel-center { fill: var(--bg); stroke: var(--card-line); }
 .wheel-center-label { font-family: var(--font-display); font-size: 13px; fill: var(--ink); }
 
@@ -209,7 +208,8 @@ section.block .sub { color: var(--ink-faint); font-size: 0.92rem; margin: 0 0 22
   transition: all .15s ease;
 }
 .chip:hover { border-color: var(--ink-dim); color: var(--ink); }
-.chip.active { color: var(--bg); font-weight: 600; border-color: transparent; }
+.chip.active { color: #211D24; font-weight: 600; border-color: transparent; }
+.chip.active:not([data-e]) { background: var(--accent); color: var(--accent-ink); }
 .chip[data-e="joy"].active { background: var(--e-joy); }
 .chip[data-e="anger"].active { background: var(--e-anger); }
 .chip[data-e="sadness"].active { background: var(--e-sadness); }
@@ -235,13 +235,13 @@ textarea:focus, input:focus, .chip:focus, button:focus, a:focus {
   outline-offset: 2px;
 }
 .slider-row { display: flex; align-items: center; gap: 14px; }
-input[type=range] { flex: 1; accent-color: var(--e-anxiety); }
-.slider-value { font-family: var(--font-mono); min-width: 28px; text-align: center; color: var(--e-anxiety); }
+input[type=range] { flex: 1; accent-color: var(--accent); }
+.slider-value { font-family: var(--font-mono); min-width: 28px; text-align: center; color: var(--accent); }
 
 .btn {
   display: inline-block;
-  background: var(--e-anxiety);
-  color: #211D24;
+  background: var(--accent);
+  color: var(--accent-ink);
   border: none;
   border-radius: var(--radius-sm);
   padding: 12px 22px;
@@ -412,3 +412,26 @@ footer.site-footer a:hover { color: var(--ink); }
 #cookie-consent a { color: var(--e-surprise); }
 
 .priv-note { font-size: 0.82rem; color: var(--ink-faint); border: 1px solid var(--card-line); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 18px; }
+
+/* ---------- GEO: 핵심 요약 / FAQ ---------- */
+.answer-box {
+  border-left: 3px solid var(--e-surprise);
+  background: var(--bg-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px;
+  margin: 0 0 26px;
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+}
+.answer-box strong { color: var(--ink); }
+.faq-item { border-bottom: 1px solid var(--card-line); padding: 16px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-family: var(--font-display); font-size: 1.02rem; margin: 0 0 6px; }
+.faq-a { color: var(--ink-dim); font-size: 0.93rem; margin: 0; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 0 18px; }
+  .hero { padding-top: 36px; }
+  .card { padding: 18px; }
+  .wheel-holder { flex-basis: 100%; max-width: 300px; margin: 0 auto; }
+}

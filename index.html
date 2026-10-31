@@ -11,6 +11,13 @@
 <meta property="og:description" content="감정 휠로 10초 만에 오늘의 감정을 기록하고, 캘린더로 지난 감정을 확인·수정하는 감정일기 도구. 모든 기록은 브라우저에만 저장됩니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://PLACEHOLDER-DOMAIN.vercel.app/index.html">
+<meta property="og:site_name" content="하루의 색">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="alternate" type="text/plain" href="https://PLACEHOLDER-DOMAIN.vercel.app/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "하루의 색", "alternateName": "하루의 색 감정일기", "url": "https://PLACEHOLDER-DOMAIN.vercel.app/", "inLanguage": "ko-KR", "description": "탭 몇 번으로, 오늘의 감정을 남기는 곳"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "하루의 색", "url": "https://PLACEHOLDER-DOMAIN.vercel.app/", "applicationCategory": "HealthApplication", "operatingSystem": "Any (Web, PWA)", "inLanguage": "ko-KR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "감정 휠로 하루의 감정을 10초 안에 기록하고 캘린더로 지난 감정의 패턴을 돌아보는 무료 감정일기 웹앱. 기록은 기기에만 저장됩니다.", "featureList": ["감정 휠 탭으로 10초 기록", "감정 강도와 상황 태그 기록", "캘린더로 지난 감정 조회 및 수정", "트리거 통계와 주간 요약", "라이트/다크 테마", "홈 화면에 설치하는 PWA"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하루의 색은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "하루의 색은 감정 휠로 하루의 감정을 10초 안에 기록하고, 캘린더로 지난 감정의 패턴을 색으로 돌아볼 수 있는 무료 감정일기 웹앱입니다. 회원가입이 필요 없고 기록은 내 기기에만 저장됩니다."}}, {"@type": "Question", "name": "감정일기는 어떻게 쓰면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "감정 휠에서 오늘 가장 크게 느낀 감정 하나와 강도(1~10)만 고르면 기록이 완성됩니다. 여유가 있는 날에는 상황 태그와 세 가지 질문(무슨 일이 있었나, 어떤 감정이었나, 지금 다시 보면 어떤가)에 짧게 답해보세요."}}, {"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "모든 기록은 사용하는 기기의 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 대신 기기를 바꾸거나 브라우저 데이터를 지우면 기록도 함께 사라집니다."}}, {"@type": "Question", "name": "지난 날짜의 감정도 수정할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 감정 캘린더에서 지난 날짜나 오늘을 누르면 그날의 기록을 보고 고치거나 삭제할 수 있습니다. 아직 오지 않은 미래 날짜는 잠겨 있어 수정할 수 없습니다."}}, {"@type": "Question", "name": "앱으로 설치해서 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 안드로이드 Chrome에서는 앱 설치, 아이폰 Safari에서는 공유 버튼의 홈 화면에 추가로 설치하면 주소창 없이 앱처럼 실행됩니다. 자세한 순서는 앱 설치 안내 페이지에 정리되어 있습니다."}}, {"@type": "Question", "name": "의학적 진단이나 치료를 대신하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 하루의 색은 감정을 기록하고 돌아보는 일반적인 도구이며, 진단이나 치료를 대체하지 않습니다. 정서적 어려움이 오래 이어진다면 전문가와 상담하시길 권합니다."}}]}</script>
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -33,20 +40,23 @@
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap top-row">
     <a href="index.html" class="brand">하루의 색</a>
-    <div class="header-right">
-      <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">☀️ 라이트</button>
-      <button id="nav-toggle" class="nav-toggle" aria-label="메뉴 열기">메뉴</button>
+    <div class="top-links">
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
     </div>
-    <nav class="main-nav" id="main-nav">
-      <a href="index.html" style="color:var(--ink);font-weight:600;">기록하기</a>
+  </div>
+  <nav class="menu-bar" aria-label="주요 메뉴">
+    <div class="wrap menu-scroll">
+      <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">☀️ 라이트</button>
+      <a href="index.html" class="current" aria-current="page">기록하기</a>
       <a href="dashboard.html">감정 캘린더</a>
       <a href="dictionary.html">감정 어휘 사전</a>
       <a href="articles/index.html">읽을거리</a>
-      <a href="about.html">소개</a>
-    </nav>
-  </div>
+      <a href="install.html">앱 설치</a>
+    </div>
+  </nav>
 </header>
 <main class="wrap">
 
@@ -57,6 +67,10 @@
   더 남기고 싶은 날엔 세 줄짜리 질문에 답해보세요. 지난 날의 기록을 보거나 고치고 싶다면
   <a href="dashboard.html">감정 캘린더</a>에서 날짜를 눌러보세요.</p>
 </section>
+
+<div class="answer-box"><strong>하루의 색이란?</strong> 감정 휠 탭 한 번으로 하루의 감정을 기록하고,
+캘린더로 지난 감정의 패턴을 색으로 돌아보는 무료 감정일기 웹앱입니다. 회원가입 없이 쓸 수 있고
+기록은 내 기기에만 저장돼요.</div>
 
 <section class="wheel-section" id="wheel">
   <div class="wheel-holder"><svg viewBox="0 0 260 260" role="img" aria-label="감정 휠: 여섯 가지 감정 중 하나를 선택하세요">
@@ -125,6 +139,11 @@
     <a href="dashboard.html" class="btn ghost small">감정 캘린더에서 지난 기록 보기 →</a>
     <a href="install.html" class="btn ghost small">휴대폰에 앱처럼 설치하기 →</a>
   </div>
+</section>
+
+<section class="block" id="faq">
+  <h2>자주 묻는 질문</h2>
+  <div class="card"><div class="faq-item"><h3 class="faq-q">하루의 색은 무엇인가요?</h3><p class="faq-a">하루의 색은 감정 휠로 하루의 감정을 10초 안에 기록하고, 캘린더로 지난 감정의 패턴을 색으로 돌아볼 수 있는 무료 감정일기 웹앱입니다. 회원가입이 필요 없고 기록은 내 기기에만 저장됩니다.</p></div><div class="faq-item"><h3 class="faq-q">감정일기는 어떻게 쓰면 되나요?</h3><p class="faq-a">감정 휠에서 오늘 가장 크게 느낀 감정 하나와 강도(1~10)만 고르면 기록이 완성됩니다. 여유가 있는 날에는 상황 태그와 세 가지 질문(무슨 일이 있었나, 어떤 감정이었나, 지금 다시 보면 어떤가)에 짧게 답해보세요.</p></div><div class="faq-item"><h3 class="faq-q">기록은 어디에 저장되나요?</h3><p class="faq-a">모든 기록은 사용하는 기기의 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 대신 기기를 바꾸거나 브라우저 데이터를 지우면 기록도 함께 사라집니다.</p></div><div class="faq-item"><h3 class="faq-q">지난 날짜의 감정도 수정할 수 있나요?</h3><p class="faq-a">네. 감정 캘린더에서 지난 날짜나 오늘을 누르면 그날의 기록을 보고 고치거나 삭제할 수 있습니다. 아직 오지 않은 미래 날짜는 잠겨 있어 수정할 수 없습니다.</p></div><div class="faq-item"><h3 class="faq-q">앱으로 설치해서 쓸 수 있나요?</h3><p class="faq-a">네. 안드로이드 Chrome에서는 앱 설치, 아이폰 Safari에서는 공유 버튼의 홈 화면에 추가로 설치하면 주소창 없이 앱처럼 실행됩니다. 자세한 순서는 앱 설치 안내 페이지에 정리되어 있습니다.</p></div><div class="faq-item"><h3 class="faq-q">의학적 진단이나 치료를 대신하나요?</h3><p class="faq-a">아니요. 하루의 색은 감정을 기록하고 돌아보는 일반적인 도구이며, 진단이나 치료를 대체하지 않습니다. 정서적 어려움이 오래 이어진다면 전문가와 상담하시길 권합니다.</p></div></div>
 </section>
 
 <div class="ad-slot">

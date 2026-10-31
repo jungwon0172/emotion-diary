@@ -1,10 +1,12 @@
-const CACHE_NAME = "harudecolor-v1";
+const CACHE_NAME = "harudecolor-v2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/dashboard.html",
   "/dictionary.html",
   "/install.html",
+  "/about.html",
+  "/contact.html",
   "/styles/main.css",
   "/scripts/app.js",
   "/scripts/dashboard.js",

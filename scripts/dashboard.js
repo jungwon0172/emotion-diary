@@ -148,11 +148,13 @@ function openDayPanel(dateKey) {
   `;
 
   let selectedEmo = existing ? existing.emotion : null;
+  dApplyAccent(selectedEmo);
   const emoChips = body.querySelectorAll("#day-emo-row .chip");
   emoChips.forEach((c) => c.addEventListener("click", () => {
     emoChips.forEach((x) => x.classList.remove("active"));
     c.classList.add("active");
     selectedEmo = c.dataset.e;
+    dApplyAccent(selectedEmo);
   }));
 
   const selectedTriggers = new Set(existing && existing.triggers ? existing.triggers : []);
@@ -203,6 +205,18 @@ function openDayPanel(dateKey) {
 function closeDayPanel() {
   openDate = null;
   document.getElementById("day-panel").classList.remove("open");
+}
+
+function dApplyAccent(key) {
+  const panel = document.getElementById("day-panel");
+  if (!panel) return;
+  if (key && D_EMO[key]) {
+    panel.style.setProperty("--accent", D_EMO[key].color);
+    panel.style.setProperty("--accent-ink", "#211D24");
+  } else {
+    panel.style.removeProperty("--accent");
+    panel.style.removeProperty("--accent-ink");
+  }
 }
 
 function escapeHtmlD(str) {
