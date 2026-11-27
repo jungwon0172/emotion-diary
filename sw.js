@@ -1,7 +1,7 @@
-const CACHE_NAME = "harudecolor-v2";
+const CACHE_NAME = "harudecolor-v3";
 const CORE_ASSETS = [
   "/",
-  "/index.html",
+  "/articles/",
   "/dashboard.html",
   "/dictionary.html",
   "/install.html",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200 && response.type === "basic") {
+          if (response && response.status === 200 && response.type === "basic" && !response.redirected) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }

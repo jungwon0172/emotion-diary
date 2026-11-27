@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>하루의 색 읽을거리</title>
+    <link>https://emotion-diary-theta-snowy.vercel.app/articles/</link>
+    <atom:link href="https://emotion-diary-theta-snowy.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>감정일기를 쓰는 데 도움이 되는 짧은 글 모음</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>감정일기, 처음이라면 이렇게 시작하세요</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/how-to-write-emotion-diary.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/how-to-write-emotion-diary.html</guid>
+      <description>완벽한 문장을 쓰려 하지 않아도 괜찮습니다. 감정일기를 처음 시작하는 분들을 위한 안내.</description>
+      <category>시작하기</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>번아웃 신호 7가지 — 미리 알아차리는 법</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/burnout-signals.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/burnout-signals.html</guid>
+      <description>몸과 마음이 소진되기 전에 보내는 신호들을 정리했습니다.</description>
+      <category>자기 점검</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>억울함과 분노, 어떻게 다를까</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/anger-vs-injustice.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/anger-vs-injustice.html</guid>
+      <description>비슷해 보이지만 뿌리가 다른 억울함과 분노, 두 감정을 구분하는 기준과 감정일기에 기록할 때 도움이 되는 관점을 정리했습니다.</description>
+      <category>감정 구분</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>감정 기복이 심할 때 체크리스트</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/mood-swing-checklist.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/mood-swing-checklist.html</guid>
+      <description>하루에도 몇 번씩 감정이 오르내릴 때, 확인해볼 만한 항목들.</description>
+      <category>자기 점검</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>감정에 이름 붙이기, 1분 연습</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/name-your-feeling-1min.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/name-your-feeling-1min.html</guid>
+      <description>&#x27;그냥 별로야&#x27;를 구체적인 감정 단어로 바꾸는 1분짜리 연습법입니다.</description>
+      <category>짧은 글</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>잠들기 전 3줄 감정 정리</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/three-lines-before-sleep.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/three-lines-before-sleep.html</guid>
+      <description>하루를 닫는 3줄 정리로 감정을 가볍게 내려놓는 방법입니다.</description>
+      <category>짧은 글</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>생각과 감정, 어떻게 구분할까</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/thought-vs-feeling.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/thought-vs-feeling.html</guid>
+      <description>&#x27;나는 쓸모없는 것 같아&#x27;는 감정일까 생각일까? 둘을 나누는 간단한 기준.</description>
+      <category>짧은 글</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>이유 없이 기분이 가라앉는 날</title>
+      <link>https://emotion-diary-theta-snowy.vercel.app/articles/low-mood-for-no-reason.html</link>
+      <guid isPermaLink="true">https://emotion-diary-theta-snowy.vercel.app/articles/low-mood-for-no-reason.html</guid>
+      <description>뚜렷한 이유 없이 처질 때 부담 없이 해볼 수 있는 작은 점검과 기록법.</description>
+      <category>짧은 글</category>
+      <pubDate>Sat, 31 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>

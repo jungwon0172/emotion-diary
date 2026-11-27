@@ -31,4 +31,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://PLACEHOLDER-DOMAIN.vercel.app/sitemap.xml
+Sitemap: https://emotion-diary-theta-snowy.vercel.app/sitemap.xml

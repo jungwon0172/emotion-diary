@@ -3,19 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>감정 캘린더 — 하루의 색</title>
-<meta name="description" content="지난 달력을 오가며 감정을 색으로 확인하고, 지난 날짜의 기록을 보거나 수정하는 감정 캘린더.">
-<link rel="canonical" href="https://PLACEHOLDER-DOMAIN.vercel.app/dashboard.html">
+<title>감정 캘린더 — 월별 감정 기록 돌아보기 | 하루의 색</title>
+<meta name="description" content="월별 캘린더로 지난 감정을 색으로 확인하고, 지난 날짜의 감정 기록을 보거나 수정해보세요. 주간 요약과 자주 등장한 상황 통계도 볼 수 있어요.">
+<meta name="keywords" content="감정일기, 감정 기록, 감정 캘린더, 감정 어휘, 감정 휠, 무료 감정일기 앱, 마음 기록">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://emotion-diary-theta-snowy.vercel.app/dashboard.html">
 <meta name="naver-site-verification" content="cc082865a3584edff331e51faef3aa2ad31ba038">
-<meta property="og:title" content="감정 캘린더 — 하루의 색">
-<meta property="og:description" content="지난 달력을 오가며 감정을 색으로 확인하고, 지난 날짜의 기록을 보거나 수정하는 감정 캘린더.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://PLACEHOLDER-DOMAIN.vercel.app/dashboard.html">
 <meta property="og:site_name" content="하루의 색">
 <meta property="og:locale" content="ko_KR">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="alternate" type="text/plain" href="https://PLACEHOLDER-DOMAIN.vercel.app/llms.txt" title="llms.txt">
-
+<meta property="og:title" content="감정 캘린더 — 월별 감정 기록 돌아보기 | 하루의 색">
+<meta property="og:description" content="월별 캘린더로 지난 감정을 색으로 확인하고, 지난 날짜의 감정 기록을 보거나 수정해보세요. 주간 요약과 자주 등장한 상황 통계도 볼 수 있어요.">
+<meta property="og:url" content="https://emotion-diary-theta-snowy.vercel.app/dashboard.html">
+<meta property="og:image" content="https://emotion-diary-theta-snowy.vercel.app/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="하루의 색 — 감정 휠로 기록하는 10초 감정일기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="감정 캘린더 — 월별 감정 기록 돌아보기 | 하루의 색">
+<meta name="twitter:description" content="월별 캘린더로 지난 감정을 색으로 확인하고, 지난 날짜의 감정 기록을 보거나 수정해보세요. 주간 요약과 자주 등장한 상황 통계도 볼 수 있어요.">
+<meta name="twitter:image" content="https://emotion-diary-theta-snowy.vercel.app/icons/og-image.png">
+<link rel="alternate" type="application/rss+xml" title="하루의 색 읽을거리" href="https://emotion-diary-theta-snowy.vercel.app/rss.xml">
+<link rel="alternate" type="text/plain" href="https://emotion-diary-theta-snowy.vercel.app/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루의 색", "item": "https://emotion-diary-theta-snowy.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "감정 캘린더", "item": "https://emotion-diary-theta-snowy.vercel.app/dashboard.html"}]}</script>
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -33,13 +43,14 @@
 </script>
 <link rel="stylesheet" href="styles/main.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Pretendard&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2557338953436433" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap top-row">
-    <a href="index.html" class="brand">하루의 색</a>
+    <a href="./" class="brand">하루의 색</a>
     <div class="top-links">
       <a href="about.html">소개</a>
       <a href="contact.html">문의</a>
@@ -48,10 +59,10 @@
   <nav class="menu-bar" aria-label="주요 메뉴">
     <div class="wrap menu-scroll">
       <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">☀️ 라이트</button>
-      <a href="index.html">기록하기</a>
+      <a href="./">기록하기</a>
       <a href="dashboard.html" class="current" aria-current="page">감정 캘린더</a>
       <a href="dictionary.html">감정 어휘 사전</a>
-      <a href="articles/index.html">읽을거리</a>
+      <a href="articles/">읽을거리</a>
       <a href="install.html">앱 설치</a>
     </div>
   </nav>
