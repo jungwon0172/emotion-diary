@@ -1,6 +1,6 @@
 /* 하루의 색 — 메인 기록 도구
    전부 localStorage에만 저장됩니다. 서버로 전송되지 않습니다.
-   저장 형식: { "YYYY-MM-DD": {emotion, intensity, triggers, fact, feeling, reframe} } */
+   저장 형식: { "YYYY-MM-DD": {emotion, intensity, triggers, fact, feeling, body, action} (reframe은 예전 기록용) } */
 
 const EMO = {
   joy:      { label: "기쁨",  color: "#D2A84E" },
@@ -9,6 +9,13 @@ const EMO = {
   anxiety:  { label: "불안",  color: "#9A7BA8" },
   disgust:  { label: "혐오",  color: "#7C8A55" },
   surprise: { label: "놀람",  color: "#4FA69B" },
+  grateful: { label: "고마움", color: "#8DBF8A" },
+  lonely: { label: "외로움", color: "#7FB0C9" },
+  empty: { label: "공허함", color: "#8A93A0" },
+  wronged: { label: "억울함", color: "#BA6585" },
+  shame: { label: "창피함", color: "#E58C6E" },
+  hurt: { label: "서운함", color: "#CC8497" },
+  pity: { label: "불쌍함", color: "#BFA17E" },
 };
 
 const TRIGGERS = ["직장/업무", "관계", "돈", "건강", "가족", "미래에 대한 불확실함", "SNS/비교", "수면 부족"];
@@ -121,7 +128,8 @@ function initRecordForm() {
     });
     document.getElementById("f-fact").value = existing.fact || "";
     document.getElementById("f-feeling").value = existing.feeling || "";
-    document.getElementById("f-reframe").value = existing.reframe || "";
+    document.getElementById("f-body").value = existing.body || "";
+    document.getElementById("f-action").value = existing.action || "";
   }
 
   form.addEventListener("submit", (e) => {
@@ -137,7 +145,9 @@ function initRecordForm() {
       triggers: Array.from(selectedTriggers),
       fact: document.getElementById("f-fact")?.value.trim() || "",
       feeling: document.getElementById("f-feeling")?.value.trim() || "",
-      reframe: document.getElementById("f-reframe")?.value.trim() || "",
+      body: document.getElementById("f-body")?.value.trim() || "",
+      action: document.getElementById("f-action")?.value.trim() || "",
+      ...(all[today] && all[today].reframe ? { reframe: all[today].reframe } : {}),
     };
     saveEntries(all);
     document.getElementById("form-mode-banner").style.display = "inline-block";
@@ -162,7 +172,7 @@ function renderEntries() {
       const e = entries[date];
       const emo = EMO[e.emotion] || { label: e.emotion, color: "#888" };
       const triggerText = e.triggers && e.triggers.length ? ` · ${e.triggers.join(", ")}` : "";
-      const bodyParts = [e.fact, e.feeling, e.reframe].filter(Boolean).join("\n");
+      const bodyParts = [e.fact, e.feeling, e.body, e.action, e.reframe].filter(Boolean).join("\n");
       return `<div class="entry e-${e.emotion}">
         <div class="entry-meta"><span>${fmtDate(date)}</span><span>${emo.label} · 강도 ${e.intensity}${triggerText}</span></div>
         ${bodyParts ? `<div class="entry-text">${escapeHtml(bodyParts)}</div>` : ""}
@@ -175,6 +185,8 @@ function renderEntries() {
 function initWheelScroll() {
   document.querySelectorAll(".wedge").forEach((w) => {
     w.addEventListener("click", () => {
+      const chip = document.querySelector('.chip[data-e="' + w.dataset.e + '"]');
+      if (chip) chip.click();
       const target = document.getElementById(w.dataset.target || "record");
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });

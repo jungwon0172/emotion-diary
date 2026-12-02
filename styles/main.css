@@ -22,6 +22,13 @@
   --e-anxiety: #9A7BA8;  /* 불안 — mauve */
   --e-disgust: #7C8A55;  /* 혐오 — olive */
   --e-surprise: #4FA69B; /* 놀람 — teal */
+  --e-grateful: #8DBF8A; /* 고마움 */
+  --e-lonely: #7FB0C9; /* 외로움 */
+  --e-empty: #8A93A0; /* 공허함 */
+  --e-wronged: #BA6585; /* 억울함 */
+  --e-shame: #E58C6E; /* 창피함 */
+  --e-hurt: #CC8497; /* 서운함 */
+  --e-pity: #BFA17E; /* 불쌍함 */
 
   /* 선택한 감정에 따라 바뀌는 강조색 (기본은 중립) */
   --accent: var(--ink);
@@ -435,3 +442,28 @@ footer.site-footer a:hover { color: var(--ink); }
   .card { padding: 18px; }
   .wheel-holder { flex-basis: 100%; max-width: 300px; margin: 0 auto; }
 }
+
+/* ---------- 추가 감정 7종 ---------- */
+.chip[data-e="grateful"].active { background: var(--e-grateful); }
+.entry.e-grateful { border-color: var(--e-grateful); }
+.heatmap-cell[data-e="grateful"] { background: var(--e-grateful); }
+.chip[data-e="lonely"].active { background: var(--e-lonely); }
+.entry.e-lonely { border-color: var(--e-lonely); }
+.heatmap-cell[data-e="lonely"] { background: var(--e-lonely); }
+.chip[data-e="empty"].active { background: var(--e-empty); }
+.entry.e-empty { border-color: var(--e-empty); }
+.heatmap-cell[data-e="empty"] { background: var(--e-empty); }
+.chip[data-e="wronged"].active { background: var(--e-wronged); }
+.entry.e-wronged { border-color: var(--e-wronged); }
+.heatmap-cell[data-e="wronged"] { background: var(--e-wronged); }
+.chip[data-e="shame"].active { background: var(--e-shame); }
+.entry.e-shame { border-color: var(--e-shame); }
+.heatmap-cell[data-e="shame"] { background: var(--e-shame); }
+.chip[data-e="hurt"].active { background: var(--e-hurt); }
+.entry.e-hurt { border-color: var(--e-hurt); }
+.heatmap-cell[data-e="hurt"] { background: var(--e-hurt); }
+.chip[data-e="pity"].active { background: var(--e-pity); }
+.entry.e-pity { border-color: var(--e-pity); }
+.heatmap-cell[data-e="pity"] { background: var(--e-pity); }
+.wedge-label { font-size: 10.5px; font-weight: 600; letter-spacing: -0.2px; }
+.wheel-holder svg { overflow: visible; }

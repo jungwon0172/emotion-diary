@@ -9,6 +9,13 @@ const D_EMO = {
   anxiety:  { label: "불안",  color: "#9A7BA8" },
   disgust:  { label: "혐오",  color: "#7C8A55" },
   surprise: { label: "놀람",  color: "#4FA69B" },
+  grateful: { label: "고마움", color: "#8DBF8A" },
+  lonely: { label: "외로움", color: "#7FB0C9" },
+  empty: { label: "공허함", color: "#8A93A0" },
+  wronged: { label: "억울함", color: "#BA6585" },
+  shame: { label: "창피함", color: "#E58C6E" },
+  hurt: { label: "서운함", color: "#CC8497" },
+  pity: { label: "불쌍함", color: "#BFA17E" },
 };
 const D_TRIGGERS = ["직장/업무", "관계", "돈", "건강", "가족", "미래에 대한 불확실함", "SNS/비교", "수면 부족"];
 const D_STORAGE_KEY = "diary23_entries";
@@ -114,7 +121,8 @@ function openDayPanel(dateKey) {
     return `<button type="button" class="chip ${active}" data-trigger="${t}">${t}</button>`;
   }).join("");
 
-  const emoRow = Object.keys(D_EMO).map((k) => {
+  const D_ORDER = ["joy","grateful","surprise","lonely","sadness","empty","anxiety","wronged","anger","shame","hurt","pity","disgust"];
+  const emoRow = D_ORDER.map((k) => {
     const active = existing && existing.emotion === k ? "active" : "";
     return `<button type="button" class="chip ${active}" data-e="${k}">${D_EMO[k].label}</button>`;
   }).join("");
@@ -138,8 +146,11 @@ function openDayPanel(dateKey) {
     <label class="field-label">그때 느낀 감정 (선택)</label>
     <textarea id="day-f-feeling" rows="2">${existing ? escapeHtmlD(existing.feeling || "") : ""}</textarea>
 
-    <label class="field-label">지금 다시 보면 어떻게 보이나요? (선택)</label>
-    <textarea id="day-f-reframe" rows="2">${existing ? escapeHtmlD(existing.reframe || "") : ""}</textarea>
+    <label class="field-label">이 사건을 떠올리면 머리부터 발끝까지 어떤 신체 반응이 느껴지나요? (선택)</label>
+    <textarea id="day-f-body" rows="2">${existing ? escapeHtmlD(existing.body || "") : ""}</textarea>
+
+    <label class="field-label">이 사건으로 인해 어떤 행동을 하게 됐는지, 앞으로 어떻게 행동하고 싶은지 적어 보세요. (선택)</label>
+    <textarea id="day-f-action" rows="3">${existing ? escapeHtmlD(existing.action || "") : ""}</textarea>
 
     <div class="btn-row">
       <button type="button" class="btn" id="day-save">이 날짜 기록 저장</button>
@@ -180,7 +191,9 @@ function openDayPanel(dateKey) {
       triggers: Array.from(selectedTriggers),
       fact: document.getElementById("day-f-fact").value.trim(),
       feeling: document.getElementById("day-f-feeling").value.trim(),
-      reframe: document.getElementById("day-f-reframe").value.trim(),
+      body: document.getElementById("day-f-body").value.trim(),
+      action: document.getElementById("day-f-action").value.trim(),
+      ...(existing && existing.reframe ? { reframe: existing.reframe } : {}),
     };
     dashSaveEntries(all);
     closeDayPanel();

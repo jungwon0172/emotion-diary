@@ -1,4 +1,4 @@
-const CACHE_NAME = "harudecolor-v3";
+const CACHE_NAME = "harudecolor-v5";
 const CORE_ASSETS = [
   "/",
   "/articles/",
